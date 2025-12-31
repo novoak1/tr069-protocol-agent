@@ -375,6 +375,11 @@ CcspCwmpTcpcrhoFindHeader
 
             pHeaderValue = CcspCwmpTcpcrhoSkipWS(pHeaderValue, pNext ? pNext - pHeaderValue : pMsgEnd - pHeaderValue + 1);
 
+            if ( !pHeaderValue )
+            {
+                return  NULL;   /* no value after colon */
+            }
+
             *pulHdrValueLen     = pNext ? pNext - pHeaderValue : pMsgEnd - pHeaderValue + 1;
             *pulHdrValueOffset  = pHeaderValue - pHeader;
 
